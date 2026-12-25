@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -11,12 +10,16 @@ import { TiltCard } from "@/components/TiltCard";
 import { projects, type Project } from "@/content/projects";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+const MOBILE_LIMIT = 3;
+const DESKTOP_LIMIT = 8;
+
 export function Projects() {
-  const [isExpanded, setIsExpanded] = useState(false);
-  
   // Separate signature projects from regular projects
   const signatureProjects = projects.filter((p) => p.isSignature);
   const regularProjects = projects.filter((p) => !p.isSignature);
+
+  const showAllOnMobile = regularProjects.length > MOBILE_LIMIT;
+  const showAllOnDesktop = regularProjects.length > DESKTOP_LIMIT;
 
   return (
     <section id="projects" className="relative border-t border-neutral py-24 md:py-32">
@@ -63,13 +66,13 @@ export function Projects() {
             className="mt-8 grid gap-8 sm:grid-cols-2"
           >
             <AnimatePresence mode="popLayout">
-              {regularProjects.map((p, index) => (
+              {regularProjects.slice(0, DESKTOP_LIMIT).map((p, index) => (
                 <Link
                   href={`/projects/${p.slug}`}
-                  key={p.title}
-                  className={`flex flex-col h-full focus:outline-none ${
-                    index >= 3 && !isExpanded ? "hidden sm:flex" : "flex"
-                  }`}
+                  key={p.slug}
+                  className={`${
+                    index >= MOBILE_LIMIT ? "hidden sm:flex" : "flex"
+                  } flex-col h-full focus:outline-none`}
                 >
                   <TiltCard className="flex h-full flex-col">
                     <motion.li
@@ -114,15 +117,20 @@ export function Projects() {
             </AnimatePresence>
           </motion.ul>
 
-          {/* Show More / Show Less Button for Mobile Viewports */}
-          {regularProjects.length > 3 && (
-            <div className="mt-10 flex justify-center sm:hidden">
-              <button
-                onClick={() => setIsExpanded(!isExpanded)}
-                className="btn btn-secondary w-full max-w-[240px] justify-center text-xs tracking-widest uppercase font-bold py-3.5 px-6 hover:shadow-sm"
+          {/* Show All Projects Link */}
+          {(showAllOnMobile || showAllOnDesktop) && (
+            <div
+              className={`mt-10 justify-center ${
+                showAllOnDesktop ? "flex" : "flex sm:hidden"
+              }`}
+            >
+              <Link
+                href="/projects"
+                className="btn btn-secondary w-full max-w-[260px] justify-center text-xs tracking-widest uppercase font-bold py-3.5 px-6 hover:shadow-sm"
               >
-                {isExpanded ? "Show Less" : "Show More"}
-              </button>
+                Show All Projects
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           )}
         </div>

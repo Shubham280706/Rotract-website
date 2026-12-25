@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { club } from "@/content/club";
+import { flagshipEvent } from "@/content/flagship";
 import { Magnetic } from "@/components/Magnetic";
 import { Reveal } from "@/components/Reveal";
 import { WordReveal } from "@/components/WordReveal";
@@ -51,6 +52,17 @@ export function Hero() {
         {/* Mobile Content Container — Centered Vertically in Page Viewport */}
         <div className="shell relative z-10 flex-1 flex flex-col justify-center items-center pt-16 pb-12 min-h-[100svh]">
           <div className="w-full max-w-md mx-auto flex flex-col items-center justify-center text-center my-auto">
+            {/* Subtle Flagship Announcement Pill */}
+            <a
+              href="#flagship"
+              className="mb-5 inline-flex items-center gap-2 rounded-full border border-royal/25 bg-royal-050/80 px-3.5 py-1.5 backdrop-blur-sm transition-colors hover:border-royal hover:bg-royal-050"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-royal animate-pulse" />
+              <span className="mono-label text-[10px] tracking-widest text-royal">
+                {flagshipEvent.fullName} · {flagshipEvent.status}
+              </span>
+            </a>
+
             {/* 1. Main Title (Placed in Optical Center) */}
             <h1 className="display text-[clamp(3.1rem,10.5vw,5.2rem)] text-ink text-center leading-[0.98]">
               <WordReveal words={["Rotaract", "Club"]} />
@@ -145,6 +157,23 @@ export function Hero() {
         </div>
 
         <div className="shell relative flex min-h-[100svh] flex-col justify-center pt-28 pb-20">
+          {/* Subtle Flagship Announcement Pill */}
+          <Reveal as="div" index={0} className="mb-6">
+            <a
+              href="#flagship"
+              className="inline-flex items-center gap-2.5 rounded-full border border-royal/25 bg-paper/85 px-4 py-1.5 shadow-sm backdrop-blur-sm transition-colors hover:border-royal hover:bg-royal-050"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-royal opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-royal" />
+              </span>
+              <span className="mono-label text-[11px] tracking-[0.16em] text-royal">
+                {flagshipEvent.eyebrow} · {flagshipEvent.fullName}
+              </span>
+              <ArrowDown className="h-3.5 w-3.5 text-royal" />
+            </a>
+          </Reveal>
+
           <h1 className="display max-w-4xl text-[clamp(2.9rem,9vw,6.6rem)] text-ink">
             <WordReveal words={["Rotaract", "Club"]} />
             <br />

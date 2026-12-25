@@ -37,6 +37,40 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
+    slug: "bhajan-jamming",
+    title: "Bhajan Jamming",
+    avenue: "Community",
+    date: "October 2026",
+    summary:
+      "Bhajan Jamming - A Spiritual Musical Experience ✨\n\n📅 Date: 31/10/2026\n📍 Venue: Prangan Partyplot, Bharuch\n\nRotaract Club of Bharuch presented Bhajan Jamming, a first-of-its-kind spiritual musical evening in Bharuch, featuring the Mumbai-famous Krishna Sagar Collective on 31st October 2026 at Prangan Party Plot, Zadeshwar. The event brought people together through devotion, music and spirituality, offering a refreshing experience of traditional bhajans with soulful live performances, a grand flower shower, fireworks and prasad distribution. Celebrating faith, togetherness and positive energy, the event also received coverage across multiple local media platforms and the Times of India – Twin Cities Edition.",
+    impact: "First-of-Its-Kind Spiritual Musical Evening · Featured in Times of India",
+    images: [
+      "/projects/Bhajan-Jamming/925175192_1173169198429595_1635811605242553261_n.png",
+      "/projects/Bhajan-Jamming/932010244_1122628837261345_6073646903007805124_n.png",
+      "/projects/Bhajan-Jamming/932201028_1629699432258208_7362780421058687832_n.png",
+      "/projects/Bhajan-Jamming/933346860_1696966778645089_5433450760366632204_n.png",
+      "/projects/Bhajan-Jamming/937961557_1112281948500263_6969848056817564482_n.png",
+      "/projects/Bhajan-Jamming/938859321_1906827543818656_926311313804361314_n.png",
+    ],
+    video:
+      "/projects/Bhajan-Jamming/AQNVOSc4DP2MbfVHK_t3Z_2b2xesgrq4WOx1Qk8uU3PkIZ3KwjLNw0llj3Mx62t-JQrdjYzZ0GQjq238kGdWVYcRT0I8w87d870dY1Q.mp4",
+  },
+  {
+    slug: "christmas-celebration",
+    title: "Christmas Celebration",
+    avenue: "Club Service",
+    date: "December 2026",
+    summary:
+      "Christmas vibes, festive smiles & a little Secret Santa magic!\n\nRotaract Club of Bharuch celebrated Christmas with fun, laughter, exciting surprises and the joy of exchanging Secret Santa gifts.\n\nBecause the best part of Christmas is creating memories together!\n\nMerry Christmas from Team Rotaract!",
+    impact: "Festive Fellowship & Secret Santa Gift Exchange",
+    images: [
+      "/projects/Christmas-celebration/IMG_0327.jpg",
+      "/projects/Christmas-celebration/IMG_0328.jpg",
+      "/projects/Christmas-celebration/IMG_0329.jpg",
+      "/projects/Christmas-celebration/IMG_0330.jpg",
+    ],
+  },
+  {
     slug: "helping-in-rain",
     title: "Helping in Rain",
     avenue: "Community",

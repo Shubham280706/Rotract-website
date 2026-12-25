@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
         {/* Navigation bar / Back link */}
         <div className="shell py-6">
           <Link
-            href="/#projects"
+            href="/projects"
             className="mono-label inline-flex items-center gap-2 text-ink/65 hover:text-azure transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> Back to projects
@@ -182,12 +182,13 @@ export default async function ProjectPage({ params }: Props) {
               </div>
               <h2 className="display mt-4 text-3xl text-ink">Watch the highlights</h2>
 
-              <div className="mt-8 border border-neutral bg-ink shadow-sm">
+              <div className="mt-8 flex justify-center">
                 <video
                   src={project.video}
                   controls
                   playsInline
-                  className="w-full max-h-[70vh]"
+                  preload="metadata"
+                  className="block h-auto w-auto max-h-[78vh] max-w-full border border-neutral bg-ink shadow-md rounded-[4px]"
                 />
               </div>
             </div>

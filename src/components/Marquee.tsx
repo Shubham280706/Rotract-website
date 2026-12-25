@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 
 export function Marquee() {
   const items = [
+    "Spice of Bharuch 6.0 · 25–27 Dec · Dudhara Dairy Ground",
     "Fellowship",
     "Service above self",
     "Leadership",
@@ -17,7 +18,11 @@ export function Marquee() {
   const textContent = items.join("   ·   ") + "   ·   ";
 
   return (
-    <div className="relative w-full overflow-hidden bg-royal py-5 border-y border-white/10 select-none">
+    <a
+      href="#flagship"
+      aria-label="Jump to Spice of Bharuch 6.0 announcement"
+      className="relative block w-full overflow-hidden bg-royal py-5 border-y border-white/10 select-none transition-colors hover:bg-azure"
+    >
       {/* Side gradient overlays to create soft fade bounds */}
       <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#c2185b] to-transparent z-10 pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#c2185b] to-transparent z-10 pointer-events-none" aria-hidden="true" />
@@ -38,6 +43,6 @@ export function Marquee() {
           <span>{textContent}</span>
         </motion.div>
       </div>
-    </div>
+    </a>
   );
 }

@@ -8,6 +8,7 @@ import { Join } from "@/components/sections/Join";
 import { Footer } from "@/components/sections/Footer";
 import { HashCleaner } from "@/components/HashCleaner";
 import { Marquee } from "@/components/Marquee";
+import { FlagshipEvent } from "@/components/sections/FlagshipEvent";
 import { Intro } from "@/components/sections/Intro";
 import { ImageTextShowcase } from "@/components/sections/ImageTextShowcase";
 
@@ -19,6 +20,7 @@ export default function Home() {
       <main className="min-h-screen">
         <Hero />
         <Marquee />
+        <FlagshipEvent />
         <Intro />
         <Projects />
         <About />
