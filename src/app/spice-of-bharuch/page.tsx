@@ -5,7 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { flagshipEvent } from "@/content/flagship";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rotaractbharuch.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rotaractbharuch.in";
 
 export const metadata: Metadata = {
   title: `${flagshipEvent.fullName} — ${flagshipEvent.dateLabel}`,
